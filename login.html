@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | MovieXpress</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen">
+
+  <div class="bg-gray-800 p-8 rounded-xl w-full max-w-md shadow-md">
+    <h2 id="form-title" class="text-2xl font-bold text-center mb-6">Login to MovieXpress</h2>
+    
+    <form id="auth-form">
+      <!-- Username -->
+      <div id="username-field" class="mb-4">
+        <label class="block mb-1">Username</label>
+        <input type="text" required id="username" class="w-full px-4 py-2 rounded bg-gray-700 text-white border border-gray-600 focus:outline-none" />
+      </div>
+      
+      <!-- Password -->
+      <div class="mb-4">
+        <label class="block mb-1">Password</label>
+        <input type="password" required id="password" class="w-full px-4 py-2 rounded bg-gray-700 text-white border border-gray-600 focus:outline-none" />
+      </div>
+
+      <!-- Confirm Password (Signup only) -->
+      <div id="confirm-password-field" class="mb-4 hidden">
+        <label class="block mb-1">Confirm Password</label>
+        <input type="password" id="confirm-password" class="w-full px-4 py-2 rounded bg-gray-700 text-white border border-gray-600 focus:outline-none" />
+      </div>
+
+      <!-- OTP Section (Signup only) -->
+      <div id="otp-section" class="mb-4 hidden">
+        <label class="block mb-1">Enter OTP</label>
+        <div class="flex gap-2">
+          <input type="text" id="otp-input" maxlength="4" placeholder="4-digit OTP" class="w-full px-4 py-2 rounded bg-gray-700 text-white border border-gray-600 focus:outline-none" />
+          <button type="button" onclick="generateOTP()" class="bg-blue-500 px-3 rounded hover:bg-blue-600">Get OTP</button>
+        </div>
+        <p id="otp-msg" class="text-sm text-green-400 mt-2 hidden"></p>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" id="submit-btn" class="w-full bg-red-500 py-2 rounded hover:bg-red-600">Login</button>
+    </form>
+
+    <!-- Toggle -->
+    <p class="mt-4 text-center">
+      <span id="toggle-text">Don't have an account?</span>
+      <button onclick="toggleForm()" class="text-red-400 underline">Sign Up</button>
+    </p>
+  </div>
+
+  <script>
+    let isLogin = true;
+    let generatedOTP = null;
+
+    const title = document.getElementById("form-title");
+    const formButton = document.getElementById("submit-btn");
+    const toggleText = document.getElementById("toggle-text");
+    const confirmPasswordField = document.getElementById("confirm-password-field");
+    const otpSection = document.getElementById("otp-section");
+    const otpMsg = document.getElementById("otp-msg");
+    const authForm = document.getElementById("auth-form");
+
+    // Toggle between login and signup
+    function toggleForm() {
+      isLogin = !isLogin;
+      title.innerText = isLogin ? "Login to MovieXpress" : "Sign Up for MovieXpress";
+      formButton.innerText = isLogin ? "Login" : "Sign Up";
+      toggleText.innerText = isLogin ? "Don't have an account?" : "Already have an account?";
+      confirmPasswordField.classList.toggle("hidden", isLogin);
+      otpSection.classList.toggle("hidden", isLogin);
+    }
+
+    // Generate random OTP
+    function generateOTP() {
+      generatedOTP = Math.floor(1000 + Math.random() * 9000); // 4-digit OTP
+      otpMsg.innerText = "Your OTP is: " + generatedOTP + " (for demo)";
+      otpMsg.classList.remove("hidden");
+    }
+
+    // Handle form submit
+    authForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      if (isLogin) {
+        // ✅ Redirect to home page after login
+        alert("Login successful for " + document.getElementById("username").value);
+        window.location.href = "index.html"; 
+      } else {
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+        const enteredOTP = document.getElementById("otp-input").value;
+
+        if (password !== confirmPassword) {
+          alert("Passwords do not match!");
+          return;
+        }
+
+        if (!generatedOTP || enteredOTP != generatedOTP) {
+          alert("Invalid OTP!");
+          return;
+        }
+
+        // ✅ Redirect to home page after signup
+        alert("Signup successful for " + document.getElementById("username").value);
+        window.location.href = "index.html"; 
+      }
+    });
+  </script>
+
+</body>
+</html>

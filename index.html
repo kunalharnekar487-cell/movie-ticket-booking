@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MovieXpress - Book Tickets</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white transition">
+
+  <!-- Navbar -->
+  <header class="bg-gray-800 p-4 flex justify-between items-center shadow-md">
+    <h1 class="text-2xl font-bold text-red-500">🎬 MovieXpress</h1>
+    <nav class="space-x-6 hidden md:flex">
+      <a href="home.html" class="hover:text-red-400 font-semibold">Home</a>
+      <a href="now-showing.html" class="hover:text-red-400 font-semibold">Now Showing</a>
+      <a href="about.html" class="hover:text-red-400 font-semibold">About</a>
+      <a href="contact.html" class="hover:text-red-400 font-semibold">Contact</a>
+      <a href="login.html" class="hover:text-red-400 font-semibold">Login</a>
+      <a href="user.html" class="mx-2 text-red-400 hover:underline font-semibold">My Dashboard</a>
+      <a href="admin.html" class="hover:text-red-400 font-semibold">Admin</a>
+    </nav>
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="bg-red-500 px-3 py-1 rounded text-sm hover:bg-red-600">
+      🌙 Dark
+    </button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative h-[70vh] bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1603437873662-592de1c90a7b?auto=format&fit=crop&w=1950&q=80');">
+    <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center">
+      <div class="text-center px-4">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Book Your Tickets Now</h2>
+        <p class="text-lg md:text-xl text-gray-200">Watch the latest blockbusters at your favorite cinema</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Movies Grid (12 Movies) -->
+  <section class="py-12 px-4">
+    <h3 class="text-3xl font-semibold text-center mb-8 text-red-500">Now Showing</h3>
+    <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 max-w-7xl mx-auto">
+      <!-- Movie Card Template -->
+      <div class="bg-gray-800 dark-card p-4 rounded-lg shadow hover:shadow-xl transform hover:-translate-y-1 transition">
+        <img src="https://source.unsplash.com/400x250/?movie,action" alt="Movie" class="rounded mb-4">
+        <h4 class="text-xl font-bold mb-1">Action Hero</h4>
+        <p class="text-gray-300 mb-2">Genre: Action | 2h</p>
+        <button class="bg-red-500 w-full py-2 rounded hover:bg-red-600">Book Now</button>
+      </div>
+
+      <div class="bg-gray-800 dark-card p-4 rounded-lg shadow hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?movie,romance" alt="Movie" class="rounded mb-4">
+        <h4 class="text-xl font-bold mb-1">Love in Paris</h4>
+        <p class="text-gray-300 mb-2">Genre: Romance | 1h 45m</p>
+        <button class="bg-red-500 w-full py-2 rounded hover:bg-red-600">Book Now</button>
+      </div>
+
+      <div class="bg-gray-800 dark-card p-4 rounded-lg shadow hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?movie,comedy" alt="Movie" class="rounded mb-4">
+        <h4 class="text-xl font-bold mb-1">Laugh Out Loud</h4>
+        <p class="text-gray-300 mb-2">Genre: Comedy | 2h 10m</p>
+        <button class="bg-red-500 w-full py-2 rounded hover:bg-red-600">Book Now</button>
+      </div>
+
+      <div class="bg-gray-800 dark-card p-4 rounded-lg shadow hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?movie,thriller" alt="Movie" class="rounded mb-4">
+        <h4 class="text-xl font-bold mb-1">Dark Secrets</h4>
+        <p class="text-gray-300 mb-2">Genre: Thriller | 2h 5m</p>
+        <button class="bg-red-500 w-full py-2 rounded hover:bg-red-600">Book Now</button>
+      </div>
+
+      <div class="bg-gray-800 dark-card p-4 rounded-lg shadow hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?movie,drama" alt="Movie" class="rounded mb-4">
+        <h4 class="text-xl font-bold mb-1">The Final Chapter</h4>
+        <p class="text-gray-300 mb-2">Genre: Drama | 1h 55m</p>
+        <button class="bg-red-500 w-full py-2 rounded hover:bg-red-600">Book Now</button>
+      </div>
+
+      <div class="bg-gray-800 dark-card p-4 rounded-lg shadow hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?movie,horror" alt="Movie" class="rounded mb-4">
+        <h4 class="text-xl font-bold mb-1">Haunted Nights</h4>
+        <p class="text-gray-300 mb-2">Genre: Horror | 2h 15m</p>
+        <button class="bg-red-500 w-full py-2 rounded hover:bg-red-600">Book Now</button>
+      </div>
+
+      <div class="bg-gray-800 dark-card p-4 rounded-lg shadow hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?movie,animation" alt="Movie" class="rounded mb-4">
+        <h4 class="text-xl font-bold mb-1">DreamWorld</h4>
+        <p class="text-gray-300 mb-2">Genre: Animation | 1h 40m</p>
+        <button class="bg-red-500 w-full py-2 rounded hover:bg-red-600">Book Now</button>
+      </div>
+
+      <div class="bg-gray-800 dark-card p-4 rounded-lg shadow hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?movie,sci-fi" alt="Movie" class="rounded mb-4">
+        <h4 class="text-xl font-bold mb-1">Future World</h4>
+        <p class="text-gray-300 mb-2">Genre: Sci-Fi | 2h 20m</p>
+        <button class="bg-red-500 w-full py-2 rounded hover:bg-red-600">Book Now</button>
+      </div>
+
+      <div class="bg-gray-800 dark-card p-4 rounded-lg shadow hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?movie,mystery" alt="Movie" class="rounded mb-4">
+        <h4 class="text-xl font-bold mb-1">Secrets Unfold</h4>
+        <p class="text-gray-300 mb-2">Genre: Mystery | 2h</p>
+        <button class="bg-red-500 w-full py-2 rounded hover:bg-red-600">Book Now</button>
+      </div>
+
+      <div class="bg-gray-800 dark-card p-4 rounded-lg shadow hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?movie,adventure" alt="Movie" class="rounded mb-4">
+        <h4 class="text-xl font-bold mb-1">The Lost Journey</h4>
+        <p class="text-gray-300 mb-2">Genre: Adventure | 2h 30m</p>
+        <button class="bg-red-500 w-full py-2 rounded hover:bg-red-600">Book Now</button>
+      </div>
+
+      <div class="bg-gray-800 dark-card p-4 rounded-lg shadow hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?movie,fantasy" alt="Movie" class="rounded mb-4">
+        <h4 class="text-xl font-bold mb-1">Magic Realm</h4>
+        <p class="text-gray-300 mb-2">Genre: Fantasy | 2h 10m</p>
+        <button class="bg-red-500 w-full py-2 rounded hover:bg-red-600">Book Now</button>
+      </div>
+
+      <div class="bg-gray-800 dark-card p-4 rounded-lg shadow hover:shadow-xl transition">
+        <img src="https://source.unsplash.com/400x250/?movie,biography" alt="Movie" class="rounded mb-4">
+        <h4 class="text-xl font-bold mb-1">The Legend</h4>
+        <p class="text-gray-300 mb-2">Genre: Biography | 2h 5m</p>
+        <button class="bg-red-500 w-full py-2 rounded hover:bg-red-600">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-center py-6 border-t border-gray-700">
+    <p>&copy; 2025 MovieXpress. All rights reserved.</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+    const body = document.body;
+
+    themeToggle.addEventListener("click", () => {
+      if (body.classList.contains("bg-gray-900")) {
+        // Switch to light mode
+        body.classList.remove("bg-gray-900", "text-white");
+        body.classList.add("bg-white", "text-black");
+        document.querySelectorAll(".dark-card").forEach(card => {
+          card.classList.remove("bg-gray-800", "text-gray-300");
+          card.classList.add("bg-gray-100", "text-black");
+        });
+        themeToggle.innerText = "☀️ Light";
+      } else {
+        // Switch to dark mode
+        body.classList.remove("bg-white", "text-black");
+        body.classList.add("bg-gray-900", "text-white");
+        document.querySelectorAll(".dark-card").forEach(card => {
+          card.classList.remove("bg-gray-100", "text-black");
+          card.classList.add("bg-gray-800", "text-gray-300");
+        });
+        themeToggle.innerText = "🌙 Dark";
+      }
+    });
+  </script>
+</body>
+</html>

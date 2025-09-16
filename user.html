@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard | MovieXpress</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-white">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center p-6 bg-gray-900 shadow">
+    <h1 class="text-2xl font-bold text-red-500">Welcome, User</h1>
+    <nav>
+      <a href="index.html" class="mx-2 hover:underline">Home</a>
+      <a href="now-showing.html" class="mx-2 hover:underline">Now Showing</a>
+      <a href="user.html" class="mx-2 text-red-400 hover:underline">My Dashboard</a>
+      <a href="login.html" class="mx-2 hover:underline">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Dashboard Section -->
+  <section class="p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-3xl font-bold">My Bookings</h2>
+      <button onclick="toggleAddBooking()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-sm">
+        + Add Booking
+      </button>
+    </div>
+
+    <div id="booking-list" class="space-y-4">
+      <!-- Sample Booking Card -->
+      <div class="bg-gray-800 p-4 rounded shadow flex justify-between items-center booking-card">
+        <div>
+          <h3 class="text-xl font-semibold">Oppenheimer</h3>
+          <p class="text-gray-400">Showtime: 2:00 PM | Date: 25th July 2025</p>
+          <p class="text-gray-400">Seats: A1, A2, A3</p>
+        </div>
+        <button onclick="cancelBooking(this)" class="bg-red-500 hover:bg-red-600 px-4 py-1 rounded text-sm">Cancel</button>
+      </div>
+
+      <div class="bg-gray-800 p-4 rounded shadow flex justify-between items-center booking-card">
+        <div>
+          <h3 class="text-xl font-semibold">Avengers: Endgame</h3>
+          <p class="text-gray-400">Showtime: 6:00 PM | Date: 28th July 2025</p>
+          <p class="text-gray-400">Seats: B5, B6</p>
+        </div>
+        <button onclick="cancelBooking(this)" class="bg-red-500 hover:bg-red-600 px-4 py-1 rounded text-sm">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Profile Section -->
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold mb-4">My Profile</h2>
+      <div class="bg-gray-800 p-6 rounded shadow space-y-2">
+        <p><span class="font-semibold">Name:</span> John Doe</p>
+        <p><span class="font-semibold">Mobile:</span> +91 9876543210</p>
+        <p><span class="font-semibold">Email:</span> john@example.com</p>
+        <button onclick="alert('Profile editing coming soon!')" class="mt-4 bg-yellow-500 hover:bg-yellow-600 px-4 py-2 rounded text-sm">Edit Profile</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center p-4 mt-12 bg-gray-900 text-gray-400">
+    &copy; 2025 MovieXpress | User Dashboard
+  </footer>
+
+  <!-- Add Booking Modal -->
+  <div id="add-booking-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center hidden z-50">
+    <div class="bg-gray-900 p-6 rounded-xl w-full max-w-md space-y-4">
+      <h3 class="text-xl font-bold mb-2">Add New Booking</h3>
+      <input type="text" id="movie-name" placeholder="Movie Name" class="w-full px-4 py-2 rounded bg-gray-700 border border-gray-600" />
+      <input type="text" id="movie-date" placeholder="Date (e.g., 28th July 2025)" class="w-full px-4 py-2 rounded bg-gray-700 border border-gray-600" />
+      <input type="text" id="movie-time" placeholder="Showtime (e.g., 6:00 PM)" class="w-full px-4 py-2 rounded bg-gray-700 border border-gray-600" />
+      <input type="text" id="movie-seats" placeholder="Seats (e.g., C1, C2)" class="w-full px-4 py-2 rounded bg-gray-700 border border-gray-600" />
+      <div class="flex justify-end space-x-2">
+        <button onclick="toggleAddBooking()" class="bg-gray-600 px-4 py-1 rounded">Cancel</button>
+        <button onclick="addBooking()" class="bg-green-500 px-4 py-1 rounded hover:bg-green-600">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleAddBooking() {
+      document.getElementById("add-booking-modal").classList.toggle("hidden");
+    }
+
+    function addBooking() {
+      const name = document.getElementById("movie-name").value.trim();
+      const date = document.getElementById("movie-date").value.trim();
+      const time = document.getElementById("movie-time").value.trim();
+      const seats = document.getElementById("movie-seats").value.trim();
+
+      if (!name || !date || !time || !seats) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const bookingHTML = `
+        <div class='bg-gray-800 p-4 rounded shadow flex justify-between items-center booking-card'>
+          <div>
+            <h3 class='text-xl font-semibold'>${name}</h3>
+            <p class='text-gray-400'>Showtime: ${time} | Date: ${date}</p>
+            <p class='text-gray-400'>Seats: ${seats}</p>
+          </div>
+          <button onclick='cancelBooking(this)' class='bg-red-500 hover:bg-red-600 px-4 py-1 rounded text-sm'>Cancel</button>
+        </div>`;
+
+      document.getElementById("booking-list").insertAdjacentHTML("beforeend", bookingHTML);
+      toggleAddBooking();
+      alert("Booking added!");
+    }
+
+    function cancelBooking(button) {
+      if (confirm("Are you sure you want to cancel this booking?")) {
+        button.closest(".booking-card").remove();
+      }
+    }
+  </script>
+
+</body>
+</html>
